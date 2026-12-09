@@ -77,9 +77,12 @@ and respond to feedback.
    has compatible Sentry initialization and a runnable local command. If it
    does, create an isolated local telemetry configuration that prevents the
    launched app from using its normal DSN (including client-side DSN injection),
-   then inspect `sentry local --help` and run `sentry local serve` with bounded
-   output. Configure the app to send only to the local endpoint (normally via
-   `SENTRY_SPOTLIGHT` when supported), and reproduce the smallest failing flow.
+   then read `sentry local run --help` and start the app with
+   `sentry local run --timeout <seconds> -- <command>`. If the installed SDK
+   does not send to the local server on its own, follow the SDK setup hints in
+   that help or at https://cli.sentry.dev/commands/local/#sdk-setup, such as
+   `SENTRY_DSN=http://key@localhost:<port>/0` with a pinned `--port`.
+   Reproduce the smallest failing flow.
    Use the correlated trace ID, spans, logs, and errors as root-cause evidence.
    Do not add or reconfigure Sentry solely for this check, print credentials, or
    send local telemetry remotely. If the app cannot run, its SDK is incompatible,
