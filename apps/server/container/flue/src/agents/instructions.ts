@@ -174,10 +174,11 @@ root cause:
    satisfy this step.
 2. Create an isolated local telemetry configuration that prevents the launched
    app from using its normal DSN (including any client-side DSN injection). Only
-   then check \`sentry local run --help\` and start the app with
-   \`sentry local run --timeout <seconds> -- <command>\`. It points the SDK at
-   the local server itself, so do not set \`SENTRY_SPOTLIGHT\` or other local
-   telemetry variables by hand.
+   then read \`sentry local run --help\` and start the app with
+   \`sentry local run --timeout <seconds> -- <command>\`. If the installed SDK
+   does not send to the local server on its own, follow the SDK setup hints in
+   that help or at https://cli.sentry.dev/commands/local/#sdk-setup, such as
+   \`SENTRY_DSN=http://key@localhost:<port>/0\` with a pinned \`--port\`.
 3. Reproduce the smallest failing flow, then use the correlated trace ID, spans,
    logs, and errors as evidence for the root-cause decision.
 
